@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Discourse.in - A Platform for Intellectuals</title>
+    <!-- Use Tailwind CSS for a clean, responsive design -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Use Inter font for a professional look -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome for category icons and social icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fcfcfc; /* A very subtle off-white for a premium feel */
+            color: #1a202c;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container mx-auto p-4 md:p-8 max-w-7xl">
+
+        <!-- Header and Navigation -->
+        <header class="flex flex-col md:flex-row items-center justify-between py-6 mb-10">
+            <!-- App Name/Logo -->
+            <div class="flex items-center space-x-2">
+                <span class="text-3xl font-extrabold text-blue-900">
+                    Discourse<span class="text-indigo-600">.in</span>
+                </span>
+            </div>
+
+            <!-- Global Search Bar -->
+            <div class="w-full md:w-96 my-4 md:my-0 relative">
+                <input type="text" placeholder="Search for rooms, threads, or people..." class="w-full py-2 pl-10 pr-4 text-sm bg-gray-100 rounded-full focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all duration-200">
+                <i class="fas fa-search absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 text-sm"></i>
+            </div>
+
+            <!-- Minimal Navigation -->
+            <nav class="flex items-center space-x-6 text-gray-600 font-medium">
+                <a href="#" class="hover:text-blue-600 transition-colors duration-200">Home</a>
+                <a href="#" class="hover:text-blue-600 transition-colors duration-200">Rooms</a>
+                <a href="#" class="hover:text-blue-600 transition-colors duration-200">Topics</a>
+                <a href="#" class="hover:text-blue-600 transition-colors duration-200">Profile</a>
+            </nav>
+        </header>
+
+        <!-- Main Call-to-Action -->
+        <div class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-extrabold leading-tight text-gray-900 mb-4">
+                Join a Conversation that Matters.
+            </h1>
+            <p class="text-lg text-gray-500 max-w-2xl mx-auto mb-8">
+                A professional space for India's brightest minds to discuss, debate, and share knowledge across diverse topics.
+            </p>
+            <button class="px-8 py-4 bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 focus:outline-none focus:ring-4 focus:ring-blue-300">
+                Create a Room
+            </button>
+        </div>
+
+        <!-- Featured Rooms Section -->
+        <section class="mb-12">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-3xl font-bold text-gray-900">Featured Rooms</h2>
+                <a href="#" class="text-sm font-semibold text-blue-600 hover:underline">View All Rooms &rarr;</a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                <!-- Room Card 1: Geopolitics -->
+                <div class="bg-white rounded-3xl shadow-lg border border-gray-100 p-6 flex flex-col transition-all duration-300 hover:shadow-xl hover:-translate-y-1 cursor-pointer">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 flex items-center justify-center rounded-2xl bg-indigo-100 text-indigo-600 text-xl">
+                            <i class="fas fa-globe-asia"></i>
+                        </div>
+                        <div class="ml-4">
+                            <h3 class="text-xl font-bold">Geopolitics</h3>
+                            <p class="text-sm text-gray-500">2.5k participants</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-600 mb-4 font-medium">Discussions on international relations, policy, and strategic affairs.</p>
+                    <div class="border-t border-gray-100 pt-4 mt-auto">
+                        <p class="text-xs font-semibold text-gray-400 mb-2">Active Threads</p>
+                        <ul class="text-sm space-y-2">
+                            <li class="flex items-center text-gray-700 hover:text-blue-600 transition-colors duration-200">
+                                <i class="fas fa-arrow-right text-blue-400 mr-2"></i> India's role in the Indo-Pacific.
+                            </li>
+                            <li class="flex items-center text-gray-700 hover:text-blue-600 transition-colors duration-200">
+                                <i class="fas fa-arrow-right text-blue-400 mr-2"></i> The future of the Quad alliance.
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Room Card 2: Engineering -->
+                <div class="bg-white rounded-3xl shadow-lg border border-gray-100 p-6 flex flex-col transition-all duration-300 hover:shadow-xl hover:-translate-y-1 cursor-pointer">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 flex items-center justify-center rounded-2xl bg-emerald-100 text-emerald-600 text-xl">
+                            <i class="fas fa-microchip"></i>
+                        </div>
+                        <div class="ml-4">
+                            <h3 class="text-xl font-bold">Engineering</h3>
+                            <p class="text-sm text-gray-500">1.8k participants</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-600 mb-4 font-medium">Deep dives into tech, R&D, and the future of Indian innovation.</p>
+                    <div class="border-t border-gray-100 pt-4 mt-auto">
+                        <p class="text-xs font-semibold text-gray-400 mb-2">Active Threads</p>
+                        <ul class="text-sm space-y-2">
+                            <li class="flex items-center text-gray-700 hover:text-blue-600 transition-colors duration-200">
+                                <i class="fas fa-arrow-right text-blue-400 mr-2"></i> The RISC-V revolution in India.
+                            </li>
+                            <li class="flex items-center text-gray-700 hover:text-blue-600 transition-colors duration-200">
+                                <i class="fas fa-arrow-right text-blue-400 mr-2"></i> Is Rust the future of systems programming?
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Room Card 3: Education -->
+                <div class="bg-white rounded-3xl shadow-lg border border-gray-100 p-6 flex flex-col transition-all duration-300 hover:shadow-xl hover:-translate-y-1 cursor-pointer">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 flex items-center justify-center rounded-2xl bg-purple-100 text-purple-600 text-xl">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <div class="ml-4">
+                            <h3 class="text-xl font-bold">Education</h3>
+                            <p class="text-sm text-gray-500">2.1k participants</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-600 mb-4 font-medium">Shaping the future of learning, policy, and academic research.</p>
+                    <div class="border-t border-gray-100 pt-4 mt-auto">
+                        <p class="text-xs font-semibold text-gray-400 mb-2">Active Threads</p>
+                        <ul class="text-sm space-y-2">
+                            <li class="flex items-center text-gray-700 hover:text-blue-600 transition-colors duration-200">
+                                <i class="fas fa-arrow-right text-blue-400 mr-2"></i> Implementing the NEP 2020.
+                            </li>
+                            <li class="flex items-center text-gray-700 hover:text-blue-600 transition-colors duration-200">
+                                <i class="fas fa-arrow-right text-blue-400 mr-2"></i> The role of AI in higher education.
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Trending Threads Section -->
+        <section>
+            <h2 class="text-3xl font-bold text-gray-900 mb-6">Trending Threads</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                <!-- Thread Card 1 -->
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 transition-all duration-300 hover:shadow-lg cursor-pointer">
+                    <div class="flex items-center mb-2">
+                        <span class="text-xs font-medium text-gray-500 uppercase">Engineering</span>
+                        <span class="ml-auto text-xs font-medium text-blue-500">900 replies</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-900 mb-1 line-clamp-2">India's Semiconductor Mission: Reality vs. hype.</h3>
+                    <p class="text-sm text-gray-600 line-clamp-2">A nuanced look at the challenges and progress of building a robust semiconductor industry in India.</p>
+                </div>
+                
+                <!-- Thread Card 2 -->
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 transition-all duration-300 hover:shadow-lg cursor-pointer">
+                    <div class="flex items-center mb-2">
+                        <span class="text-xs font-medium text-gray-500 uppercase">Geopolitics</span>
+                        <span class="ml-auto text-xs font-medium text-blue-500">1.2k replies</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-900 mb-1 line-clamp-2">What is the next frontier for India's space program?</h3>
+                    <p class="text-sm text-gray-600 line-clamp-2">From planetary missions to private sector partnerships, where should ISRO focus its resources next?</p>
+                </div>
+
+                <!-- Thread Card 3 -->
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 transition-all duration-300 hover:shadow-lg cursor-pointer">
+                    <div class="flex items-center mb-2">
+                        <span class="text-xs font-medium text-gray-500 uppercase">Environment</span>
+                        <span class="ml-auto text-xs font-medium text-blue-500">650 replies</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-900 mb-1 line-clamp-2">Addressing Delhi's air pollution: Are we doing enough?</h3>
+                    <p class="text-sm text-gray-600 line-clamp-2">Debating the effectiveness of current policies and discussing innovative solutions for air quality.</p>
+                </div>
+
+            </div>
+        </section>
+    </div>
+
+</body>
+</html>

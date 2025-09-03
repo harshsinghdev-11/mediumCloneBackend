@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JWT Flow for Chat Application</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            color: #fff;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        header {
+            text-align: center;
+            padding: 20px 0;
+            margin-bottom: 30px;
+        }
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, #4CAF50, #2196F3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .description {
+            max-width: 800px;
+            margin: 0 auto 30px;
+            line-height: 1.6;
+            text-align: center;
+        }
+        .diagram-container {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+        .diagram {
+            overflow: auto;
+        }
+        .chat-app {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        .form-container, .chat-container {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+        h2 {
+            margin-bottom: 20px;
+            color: #4CAF50;
+        }
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+        input, textarea, button {
+            margin-bottom: 15px;
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            background: rgba(255, 255, 255, 0.9);
+        }
+        button {
+            background: #4CAF50;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background: #45a049;
+        }
+        .chat-messages {
+            height: 300px;
+            overflow-y: auto;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+        .message {
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            background: rgba(255, 255, 255, 0.1);
+        }
+        .message .user {
+            font-weight: bold;
+            color: #4CAF50;
+        }
+        .token-info {
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 5px;
+            font-family: monospace;
+            font-size: 0.9rem;
+            overflow-x: auto;
+        }
+        .tabs {
+            display: flex;
+            margin-bottom: 20px;
+        }
+        .tab {
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            cursor: pointer;
+            border-radius: 5px 5px 0 0;
+            margin-right: 5px;
+        }
+        .tab.active {
+            background: rgba(76, 175, 80, 0.3);
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        @media (max-width: 768px) {
+            .chat-app {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>JWT Authentication Flow for Chat Application</h1>
+            <p class="description">
+                This diagram and demo illustrate how JSON Web Tokens (JWT) are used for authentication
+                in a chat application, including signup, login, and secure API calls.
+            </p>
+        </header>
+
+        <div class="diagram-container">
+            <h2>JWT Flow Diagram</h2>
+            <div class="diagram">
+                <div class="mermaid">
+                    sequenceDiagram
+                    participant User
+                    participant Client as Client (Browser)
+                    participant Server as Server (Node.js/Express)
+                    participant DB as Database
+                    participant JWT as JWT Service
+
+                    Note over User, JWT: Signup Flow
+                    User->>Client: Fill signup form
+                    Client->>Server: POST /signup (username, password)
+                    Server->>DB: Check if user exists
+                    DB-->>Server: User doesn't exist
+                    Server->>DB: Hash password & save user
+                    Server->>JWT: Generate JWT token
+                    JWT-->>Server: Signed JWT
+                    Server-->>Client: JWT token (HTTP-only cookie)
+                    Client->>Client: Store user data (localStorage)
+
+                    Note over User, JWT: Login Flow
+                    User->>Client: Fill login form
+                    Client->>Server: POST /login (username, password)
+                    Server->>DB: Verify credentials
+                    DB-->>Server: Valid credentials
+                    Server->>JWT: Generate JWT token
+                    JWT-->>Server: Signed JWT
+                    Server-->>Client: JWT token (HTTP-only cookie)
+                    Client->>Client: Store user data (localStorage)
+
+                    Note over User, JWT: Authenticated Request
+                    User->>Client: Send chat message
+                    Client->>Server: POST /chat (with JWT in header)
+                    Server->>JWT: Verify JWT token
+                    JWT-->>Server: Valid token + decoded payload
+                    Server->>DB: Save message with user reference
+                    Server-->>Client: Success response
+
+                    Note over User, JWT: Token Refresh Flow
+                    Client->>Server: Request with expired JWT
+                    Server->>JWT: Verify JWT token
+                    JWT-->>Server: Token expired
+                    Server-->>Client: 401 Unauthorized
+                    Client->>Server: POST /refresh (with refresh token)
+                    Server->>JWT: Verify refresh token
+                    JWT-->>Server: Valid refresh token
+                    Server->>JWT: Generate new JWT token
+                    JWT-->>Server: New JWT token
+                    Server-->>Client: New JWT token
+                </div>
+            </div>
+        </div>
+
+        <div class="chat-app">
+            <div class="form-container">
+                <div class="tabs">
+                    <div class="tab active" onclick="switchTab('signup')">Sign Up</div>
+                    <div class="tab" onclick="switchTab('login')">Log In</div>
+                </div>
+
+                <div id="signup" class="tab-content active">
+                    <h2>Create Account</h2>
+                    <form id="signup-form">
+                        <input type="text" id="signup-username" placeholder="Username" required>
+                        <input type="password" id="signup-password" placeholder="Password" required>
+                        <input type="email" id="signup-email" placeholder="Email" required>
+                        <button type="submit">Sign Up</button>
+                    </form>
+                </div>
+
+                <div id="login" class="tab-content">
+                    <h2>Login to Chat</h2>
+                    <form id="login-form">
+                        <input type="text" id="login-username" placeholder="Username" required>
+                        <input type="password" id="login-password" placeholder="Password" required>
+                        <button type="submit">Log In</button>
+                    </form>
+                </div>
+
+                <div class="token-info">
+                    <h3>Token Information</h3>
+                    <div id="token-status">No token present</div>
+                    <div id="token-payload">Payload will appear here after authentication</div>
+                </div>
+            </div>
+
+            <div class="chat-container">
+                <h2>Chat Room</h2>
+                <div class="chat-messages" id="chat-messages">
+                    <div class="message">
+                        <span class="user">System:</span>
+                        <span class="text">Welcome to the chat! Please log in to start messaging.</span>
+                    </div>
+                </div>
+                <form id="chat-form">
+                    <textarea id="message-input" placeholder="Type your message here..." rows="3" disabled></textarea>
+                    <button type="submit" disabled>Send Message</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Mermaid diagrams
+        mermaid.initialize({ startOnLoad: true, theme: 'dark' });
+
+        // Tab switching functionality
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+            
+            document.querySelector(`.tab:nth-child(${tabName === 'signup' ? 1 : 2})`).classList.add('active');
+            document.getElementById(tabName).classList.add('active');
+        }
+
+        // Simulate JWT operations
+        const JWT_SECRET = 'chat-app-secret'; // In real app, this would be on server only
+
+        // Simulate user database
+        const users = [];
+
+        // Form event listeners
+        document.getElementById('signup-form').addEventListener('submit', handleSignup);
+        document.getElementById('login-form').addEventListener('submit', handleLogin);
+        document.getElementById('chat-form').addEventListener('submit', handleChatMessage);
+
+        function handleSignup(e) {
+            e.preventDefault();
+            const username = document.getElementById('signup-username').value;
+            const password = document.getElementById('signup-password').value;
+            const email = document.getElementById('signup-email').value;
+
+            // Check if user already exists
+            if (users.some(user => user.username === username)) {
+                alert('Username already exists');
+                return;
+            }
+
+            // In a real app, we'd hash the password before storing
+            const user = { username, password, email };
+            users.push(user);
+
+            // Generate a JWT token (simulated)
+            const token = generateToken(user);
+            storeToken(token);
+            updateUIAfterAuth(user, token);
+            
+            alert('Account created successfully! You are now logged in.');
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const username = document.getElementById('login-username').value;
+            const password = document.getElementById('login-password').value;
+
+            // Find user
+            const user = users.find(u => u.username === username && u.password === password);
+            
+            if (!user) {
+                alert('Invalid credentials');
+                return;
+            }
+
+            // Generate a JWT token (simulated)
+            const token = generateToken(user);
+            storeToken(token);
+            updateUIAfterAuth(user, token);
+            
+            alert('Logged in successfully!');
+        }
+
+        function handleChatMessage(e) {
+            e.preventDefault();
+            const messageInput = document.getElementById('message-input');
+            const message = messageInput.value.trim();
+            
+            if (!message) return;
+            
+            // Add message to chat
+            addMessageToChat('You', message);
+            messageInput.value = '';
+            
+            // Simulate response (in real app, this would come from server)
+            setTimeout(() => {
+                addMessageToChat('Bot', 'Thanks for your message! This is a simulated response.');
+            }, 1000);
+        }
+
+        function generateToken(user) {
+            // In a real app, this would use a JWT library and a proper secret
+            const header = btoa(JSON.stringify({ alg: 'HS256', typ: 'JWT' }));
+            const payload = btoa(JSON.stringify({
+                userId: user.username,
+                email: user.email,
+                iat: Date.now(),
+                exp: Date.now() + (60 * 60 * 1000) // 1 hour from now
+            }));
+            const signature = 'simulated_signature'; // In real app, this would be HMAC-SHA256
+            
+            return `${header}.${payload}.${signature}`;
+        }
+
+        function storeToken(token) {
+            // In a real app, this might be stored in an HTTP-only cookie
+            localStorage.setItem('jwtToken', token);
+        }
+
+        function updateUIAfterAuth(user, token) {
+            // Enable chat functionality
+            document.getElementById('message-input').disabled = false;
+            document.querySelector('#chat-form button').disabled = false;
+            
+            // Update token info
+            document.getElementById('token-status').textContent = 'Token: Present';
+            
+            const payload = token.split('.')[1];
+            const decodedPayload = atob(payload);
+            document.getElementById('token-payload').textContent = decodedPayload;
+            
+            // Add welcome message
+            addMessageToChat('System', `Welcome to the chat, ${user.username}!`);
+        }
+
+        function addMessageToChat(user, text) {
+            const chatMessages = document.getElementById('chat-messages');
+            const messageElement = document.createElement('div');
+            messageElement.classList.add('message');
+            messageElement.innerHTML = `<span class="user">${user}:</span> <span class="text">${text}</span>`;
+            chatMessages.appendChild(messageElement);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        // Check if already logged in (token exists)
+        const existingToken = localStorage.getItem('jwtToken');
+        if (existingToken) {
+            // In a real app, we would verify the token and get user info from server
+            document.getElementById('token-status').textContent = 'Token: Present';
+            const payload = existingToken.split('.')[1];
+            const decodedPayload = atob(payload);
+            document.getElementById('token-payload').textContent = decodedPayload;
+            
+            // Enable chat
+            document.getElementById('message-input').disabled = false;
+            document.querySelector('#chat-form button').disabled = false;
+            
+            // Extract username from payload
+            const payloadObj = JSON.parse(decodedPayload);
+            addMessageToChat('System', `Welcome back, ${payloadObj.userId}!`);
+        }
+    </script>
+</body>
+</html>
